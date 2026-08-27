@@ -27,9 +27,19 @@ Ensure you have Node.js and PostgreSQL installed.
 <pre>
 cd backend
 npm install
-# Setup .env (DATABASE_URL required)
+cp .env.example .env
+# Set DATABASE_URL in .env before migrating
 npx prisma migrate dev --name init
 npm run dev
+</pre>
+
+The backend supports `PORT`, `FRONTEND_ORIGIN`, and `CACHE_TTL_MS` through `.env`. Cached list responses use `tasks:list`; cached detail responses use `task:&lt;id&gt;`. Writes invalidate the affected entries so the cache never replaces the database as the source of truth.
+
+Run the automated backend checks with:
+
+<pre>
+cd backend
+npm test
 </pre>
 
 ### 3. Frontend Setup
